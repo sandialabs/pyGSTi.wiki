@@ -21,6 +21,8 @@ refer to the [general contributor guidelines][contributing.md]._
 * [Submit a Pull Request](#submit-a-pull-request)
 * [Get some Feedback](#get-some-feedback)
 
+[Minor Patches](#minor-patches)
+
 [Documentation](#documentation)
 * [Code & API Documentation](#code--api-documentation)
 * [User Guides & Tutorials](#user-guides--tutorials)
@@ -78,6 +80,22 @@ want to check the relevant heading in this section.
 ### Get some Feedback
 
 *TODO*
+
+## Minor Patches
+
+For small changes to the pyGSTi codebase, internal contributors are free to push their commits directly to `develop` instead of making a [pull request](#submit-a-pull-request) for review. The purpose of code reviews and pull requests is to make sure that another pyGSTi developer is aware of what you're adding to the codebase, so as a rule-of-thumb: **if someone would want to know about what you're adding, make a pull request!**
+
+Here are a few examples of changes that probably don't need a PR:
+* Renaming local symbols
+* Fixing a typo
+* Adding or editing a docstring with minor information
+
+Likewise, here are some things that definitely would need a PR:
+* Refactoring a module or class
+* Adding a feature
+* Fixing a bug
+* Making extensive changes to documentation across several units
+* Adding a missing test case or fixing a broken test
 
 ## Documentation
 
