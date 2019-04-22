@@ -29,7 +29,11 @@ refer to the [general contributor guidelines][contributing.md]._
 
 ## Workflow
 
-*TODO*
+This section is a step-by-step guide to contributing code to the
+pyGSTi project. You don't need to follow these steps to make a
+contribution to pyGSTi, but if you're not sure how to use the
+guidelines and [conventions](#conventions) of the project, you might
+want to check the relevant heading in this section.
 
 ### Setting Up a Development Environment
 
@@ -69,7 +73,14 @@ refer to the [general contributor guidelines][contributing.md]._
 
 ## Conventions
 
-*TODO*
+This section details a few of the common development conventions
+followed by pyGSTi developers. These are not absolute requirements for
+contributing, but in some rare cases,
+[contributions](#submit-a-pull-request) to the codebase may be
+temporarily [rejected](#get-some-feedback) for breaking from
+conventions. We really appreciate contributors making an effort to
+follow these conventions and keep our codebase clean, clear, and
+maintainable.
 
 ### Repository
 
