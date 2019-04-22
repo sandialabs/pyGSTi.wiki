@@ -173,7 +173,33 @@ maintainable.
 
 ### Repository
 
-*TODO*
+The pyGSTi repository has three mainline branches:
+
+* [`master`][branch:master] -- _the stable release branch_
+* [`beta`][branch:beta] -- _the unstable pre-release branch_
+* [`develop`][branch:develop] -- _the unstable development branch_
+
+Developers merge their contributions into
+[`develop`][branch:develop]. When changes are pushed to `develop`,
+[CI][travisci] will lint the branch for syntax errors and run
+[unit tests](#testing) on the development python version (3.7). If
+this CI build succeeds, the changes will be automatically pushed to
+[`beta`][branch:beta]. When the pyGSTi core developers make a new
+release, they will manually merge it from `beta` into
+[`master`][branch:master] and push a new tag.
+
+pyGSTi developers use a typical branching workflow. To learn more, the
+[git book][gitbook-branching] has a relevant section. But the gist of
+it is this:
+
+* Developers branch off of `develop` when creating topic branches
+  * Topic branches for bugfixes should have names starting with
+    `bugfix-`
+  * Topic branches for features & enhancements should likewise start
+    with `feature-`
+* When merging back into `develop`, developers make a
+  [pull request](#submit-a-pull-request) which should be reviewed by
+  another developer.
 
 ### Style
 
@@ -204,8 +230,10 @@ maintainable.
 [branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
 
+[travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
 [readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
+[gitbook-branching]: https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows
 
 [~bug]: https://img.shields.io/badge/-bug-fc2929.svg
 [bug]: /pyGSTio/pyGSTi/labels/bug
