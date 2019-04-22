@@ -12,7 +12,59 @@ refer to the [general contributor guidelines][contributing.md]._
 
 *TODO*
 
+### Setting Up a Development Environment
+
+*TODO*
+
+### Clone the pyGSTi Repository
+
+*TODO*
+
+### Install Development Dependencies
+
+*TODO*
+
+### Write Your Code
+
+*TODO*
+
+### Running Tests
+
+*TODO*
+
+### Commit Your Changes
+
+*TODO*
+
+### Update Your Branch
+
+*TODO*
+
+### Submit a Pull Request
+
+*TODO*
+
+### Get some Feedback
+
+*TODO*
+
 ## Conventions
+
+*TODO*
+
+### Repository
+
+*TODO*
+
+### Style
+
+*TODO*
+
+### Organization
+
+*TODO*
+
+### Testing
 
 *TODO*
 
