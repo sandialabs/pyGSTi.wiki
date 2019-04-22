@@ -111,7 +111,7 @@ corrections to add to our project's documentation, we have a couple of
 resources available to you.
 
 Issues relating to documentation should be tagged with the
-![label: docs][~docs] label in the [issue tracker][issue-tracker].
+[![label: docs][~docs]][$docs] label in the [issue tracker][issue-tracker].
 
 ### Code & API Documentation
 
@@ -198,10 +198,18 @@ maintainable.
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
 
 [~bug]: https://img.shields.io/badge/-bug-fc2929.svg
+[$bug]: /pyGSTio/pyGSTi/labels/bug
 [~docs]: https://img.shields.io/badge/-docs-bfd4f2.svg
+[$docs]: /pyGSTio/pyGSTi/labels/docs
 [~duplicate]: https://img.shields.io/badge/-duplicate-ccc.svg
+[$duplicate]: /pyGSTio/pyGSTi/labels/duplicate
 [~enhancement]: https://img.shields.io/badge/-enhancement-84b6eb.svg
+[$enhancement]: /pyGSTio/pyGSTi/labels/enhancement
 [~help-wanted]: https://img.shields.io/badge/-help_wanted-159818.svg
+[$help-wanted]: /pyGSTio/pyGSTi/labels/help%20wanted
 [~invalid]: https://img.shields.io/badge/-invalid-e6e6e6.svg
+[$invalid]: /pyGSTio/pyGSTi/labels/invalid
 [~question]: https://img.shields.io/badge/-question-cc317c.svg
+[$question]: /pyGSTio/pyGSTi/labels/question
 [~wontfix]: https://img.shields.io/badge/-wontfix-fff.svg
+[$wontfix]: /pyGSTio/pyGSTi/labels/wontfix
