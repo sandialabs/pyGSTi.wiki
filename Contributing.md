@@ -85,12 +85,12 @@ want to check the relevant heading in this section.
 ## Minor Patches
 
 For small changes to the pyGSTi codebase, internal contributors are
-free to push their commits directly to `develop` instead of making a
-[pull request](#submit-a-pull-request) for review. The purpose of code
-reviews and pull requests is to make sure that another pyGSTi
-developer is aware of what you're adding to the codebase, so as a
-rule-of-thumb: **if someone would want to know about what you're
-adding, make a pull request!**
+free to push their commits directly to [`develop`][branch:develop]
+instead of making a [pull request](#submit-a-pull-request) for
+review. The purpose of code reviews and pull requests is to make sure
+that another pyGSTi developer is aware of what you're adding to the
+codebase, so as a rule-of-thumb: **if someone would want to know about
+what you're adding, make a pull request!**
 
 Here are a few examples of changes that probably don't need a PR:
 * Renaming local symbols
@@ -112,7 +112,8 @@ corrections to add to our project's documentation, we have a couple of
 resources available to you.
 
 Issues relating to documentation should be tagged with the
-[![label: docs][~docs]][$docs] label in the [issue tracker][issue-tracker].
+[![label: docs][~docs]][docs] label in the
+[issue tracker][issue-tracker].
 
 ### Code & API Documentation
 
@@ -121,10 +122,15 @@ documentation for those features, and any revisions to a documented
 unit should revise documentation accordingly.
 
 If a function, class, or module has an outdated docstring, please fix
-it and push the revised documentation directly to `develop`. The only
-exceptions to this are patches adding or fixing docstrings for a large
-number of units, which should be accompanied by a pull request -- use
-your judgement.
+it and push the revised documentation directly to
+[`develop`][branch:develop]. The only exceptions to this are patches
+adding or fixing docstrings for a large number of units, which should
+be accompanied by a pull request -- use your judgement.
+
+Docstrings in pyGSTi will be parsed to compile the project's
+documentation on [Read the Docs][readthedocs]. When adding or editing
+docstrings, pay close attention to our
+[docstring style conventions](#docstring-style).
 
 ### User Guides, Examples, & Tutorials
 
@@ -193,24 +199,27 @@ maintainable.
 [contributing.md]: /pyGSTio/pyGSTi/blob/master/CONTRIBUTING.md
 [issue-tracker]: /pyGSTio/pyGSTi/issues
 [new-issue]: /pyGSTio/pyGSTi/issues/new
-[branch-master]: /pyGSTio/pyGSTi/tree/master
-[branch-beta]: /pyGSTio/pyGSTi/tree/beta
-[branch-develop]: /pyGSTio/pyGSTi/tree/develop
+[branch:master]: /pyGSTio/pyGSTi/tree/master
+[branch:beta]: /pyGSTio/pyGSTi/tree/beta
+[branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
 
+[readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
+[numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
+
 [~bug]: https://img.shields.io/badge/-bug-fc2929.svg
-[$bug]: /pyGSTio/pyGSTi/labels/bug
+[bug]: /pyGSTio/pyGSTi/labels/bug
 [~docs]: https://img.shields.io/badge/-docs-bfd4f2.svg
-[$docs]: /pyGSTio/pyGSTi/labels/docs
+[docs]: /pyGSTio/pyGSTi/labels/docs
 [~duplicate]: https://img.shields.io/badge/-duplicate-ccc.svg
-[$duplicate]: /pyGSTio/pyGSTi/labels/duplicate
+[duplicate]: /pyGSTio/pyGSTi/labels/duplicate
 [~enhancement]: https://img.shields.io/badge/-enhancement-84b6eb.svg
-[$enhancement]: /pyGSTio/pyGSTi/labels/enhancement
+[enhancement]: /pyGSTio/pyGSTi/labels/enhancement
 [~help-wanted]: https://img.shields.io/badge/-help_wanted-159818.svg
-[$help-wanted]: /pyGSTio/pyGSTi/labels/help%20wanted
+[help-wanted]: /pyGSTio/pyGSTi/labels/help%20wanted
 [~invalid]: https://img.shields.io/badge/-invalid-e6e6e6.svg
-[$invalid]: /pyGSTio/pyGSTi/labels/invalid
+[invalid]: /pyGSTio/pyGSTi/labels/invalid
 [~question]: https://img.shields.io/badge/-question-cc317c.svg
-[$question]: /pyGSTio/pyGSTi/labels/question
+[question]: /pyGSTio/pyGSTi/labels/question
 [~wontfix]: https://img.shields.io/badge/-wontfix-fff.svg
-[$wontfix]: /pyGSTio/pyGSTi/labels/wontfix
+[wontfix]: /pyGSTio/pyGSTi/labels/wontfix
