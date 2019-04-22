@@ -21,9 +21,17 @@ refer to the [general contributor guidelines][contributing.md]._
 * [Submit a Pull Request](#submit-a-pull-request)
 * [Get some Feedback](#get-some-feedback)
 
+[Documentation](#documentation)
+* [Code & API Documentation](#code--api-documentation)
+* [User Guides & Tutorials](#user-guides--tutorials)
+* [Developer Wiki](#developer-wiki)
+* [Publications](#publications)
+
 [Conventions](#conventions)
 * [Repository](#repository)
 * [Style](#style)
+  * [Code Style](#code-style)
+  * [Docstring Style](#docstring-style)
 * [Organization](#organization)
 * [Testing](#testing)
 
@@ -71,6 +79,29 @@ want to check the relevant heading in this section.
 
 *TODO*
 
+## Documentation
+
+We rely on our contributors to keep our documentation correct,
+constistent, usable, and up-to-date. If you have additions or
+corrections to add to our project's documentation, we have a couple of
+resources available to you.
+
+### Code & API Documentation
+
+*TODO*
+
+### User Guides & Tutorials
+
+*TODO*
+
+### Developer Wiki
+
+*TODO*
+
+### Publications
+
+*TODO*
+
 ## Conventions
 
 This section details a few of the common development conventions
@@ -87,6 +118,14 @@ maintainable.
 *TODO*
 
 ### Style
+
+*TODO*
+
+#### Code Style
+
+*TODO*
+
+#### Docstring Style
 
 *TODO*
 
