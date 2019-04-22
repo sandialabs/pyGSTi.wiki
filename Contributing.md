@@ -35,6 +35,7 @@ please refer to the
 * [Style](#style)
   * [Code Style](#code-style)
   * [Docstring Style](#docstring-style)
+  * [Useful Tools](#useful-tools)
 * [Organization](#organization)
 * [Testing](#testing)
 
@@ -173,7 +174,7 @@ maintainable.
 
 ### Repository
 
-The pyGSTi repository has three mainline branches:
+The pyGSTi repository uses three mainline branches:
 
 * [`master`][branch:master] -- _the stable release branch_
 * [`beta`][branch:beta] -- _the unstable pre-release branch_
@@ -207,15 +208,59 @@ it is this:
 
 #### Code Style
 
-*TODO*
+pyGSTi follows the [PEP8 style guide][pep8], with a few notable exceptions:
+
+| [Code][pep8-codes] | Error description                                             | Reason for ignoring                                     |
+|--------------------|---------------------------------------------------------------|---------------------------------------------------------|
+| E265               | block comment should start with '# '                          | `autopep8` will not fix instances of commented-out code |
+| E266               | too many leading '#' for block comment                        | Useful for indicating commented-out code                |
+| E402               | module level import not at top of file                        | Used for a few workarounds to python 2-3 compatibility  |
+| E701               | multiple statements on one line (colon)                       | More readable for scientific programming                |
+| E702               | multiple statements on one line (semicolon)                   | ''                                                      |
+| E704               | multiple statements on one line (def)                         | ''                                                      |
+| E722               | do not use bare except, specify exception instead             | Mostly harmless                                         |
+| E741               | do not use variables named 'l', 'O', or 'I'                   | Mostly harmless                                         |
+| W503               | line break before binary operator                             | Mutually exclusive with W504 (after binary operator)    |
+| W605               | invalid escape sequence 'x'                                   | Used in LaTeX samples                                   |
+| [F401][f8-codes]   | module imported but unused                                    | Major namespace refactor planned, TBD                   |
+| [F403][f8-codes]   | 'from module import *' used; unable to detect undefined names | ''                                                      |
+| [F405][f8-codes]   | name may be undefined, or defined from star imports: module   | ''                                                      |
 
 #### Docstring Style
 
-*TODO*
+pyGSTi uses the [numpydoc][numpydoc] docstring style convention.
 
-### Organization
+#### Useful Tools
 
-*TODO*
+pyGSTi includes configuration for [flake8][flake8] and
+[editorconfig][editorconfig], which can be used by your editor to
+highlight errors and automatically apply basic formatting on save. We
+recommend all pyGSTi contributors take 5 minutes to configure their
+editors to use the included configurations.
+
+If you use one of the following editors, there are a few packages or
+plugins that you may want to install to use the configurations we
+supply:
+* emacs packages:
+  * [editorconfig](https://melpa.org/#/editorconfig)
+  * [elpy](https://melpa.org/#/elpy) for flake8 (and other useful tools)
+* vim plugins:
+  * [editorconfig-vim](https://github.com/editorconfig/editorconfig-vim#readme)
+  * [vim-flake8](https://github.com/nvie/vim-flake8#readme)
+* Visual Studio Code:
+  * [EditorConfig for VS Code](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
+  * If installed, flake8 is [enabled by default](https://code.visualstudio.com/docs/python/linting#_flake8)
+* VisualStudio:
+  * Ships with [EditorConfig](https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes-v15.0#coding-convention-support-through-editorconfig).
+* PyCharm:
+  * Ships with EditorConfig.
+  * No flake8 support is available, but may be configured as an external tool.
+* atom plugins:
+  * [atom-editorconfig](https://github.com/sindresorhus/atom-editorconfig#readme)
+  * [linter-flake8](https://github.com/AtomLinter/linter-flake8)
+* Sublime Text packages:
+  * [editorconfig-sublime](https://github.com/sindresorhus/editorconfig-sublime#readme)
+  * [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter) + [SublimeLinter-flake8](https://github.com/SublimeLinter/SublimeLinter-flake8)
 
 ### Testing
 
@@ -230,6 +275,11 @@ it is this:
 [branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
 
+[pep8]: https://www.python.org/dev/peps/pep-0008/
+[pep8-codes]: https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
+[f8-codes]: http://flake8.pycqa.org/en/latest/user/error-codes.html
+[flake8]: http://flake8.pycqa.org/en/latest/
+[editorconfig]: https://editorconfig.org/
 [travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
 [readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
