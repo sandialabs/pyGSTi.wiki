@@ -16,8 +16,9 @@ please refer to the
 * [Clone the pyGSTi Repository](#clone-the-pygsti-repository)
 * [Install Development Dependencies](#install-development-dependencies)
 * [Write Your Code](#write-your-code)
-* [Running Tests](#running-tests)
+* [Write Tests](#write-tests)
 * [Commit Your Changes](#commit-your-changes)
+* [Running Tests](#running-tests)
 * [Update Your Branch](#update-your-branch)
 * [Submit a Pull Request](#submit-a-pull-request)
 * [Get some Feedback](#get-some-feedback)
@@ -134,29 +135,237 @@ a few things in mind:
 * Code [pythonically][python:style]!
 * [Document](#code--api-documentation) what you write, and update
   documentation for everything affected by your contribution.
-* Try to follow our [style conventions](#style).
+* Try to follow our [conventions](#conventions) for organization,
+  style, and documentation.
 * Include [tests](#running-tests) that fail without your code, and
   pass with it.
 
+### Write Tests
+
+You should always write tests for any code you write. We use the
+python [built-in `unittest` module][python:unittest] with
+[nose][nose].
+
+pyGSTi keeps its tests under
+[`test/test_packages`][test-packages]. Add your tests to the
+appropriate sub-module under `test_packages`.
+
+Many developers find it useful to write tests first, then write
+implementations that pass their tests; this is called
+[test-driven development][tdd] and is a useful strategy, but can be
+tricky in practice. By no means is test-driven development required.
+
 ### Running Tests
 
-*TODO*
+It's important to run regression tests to make sure you haven't
+accidentally broken existing functionality in pyGSTi. The full suite
+of tests can take a long time to run, but it's not customary to run
+all tests before pushing changes. As a compromise, test what your code
+obviously affects. If all tests pass, that's enough to make a
+[pull request](#submit-a-pull-request). We use TravisCI to run the
+full test suite on each pull request as a safety net.
+
+#### All Tests
+
+To run all tests:
+
+```console
+$ nosetests test/test_packages
+```
+
+#### For a Particular Component
+
+To run tests for a specific unit:
+
+```console
+$ nosetests test/test_packages/my_package/testMyFeature.py
+```
 
 ### Commit Your Changes
 
-*TODO*
+When you've written something you're happy with (more-or-less),
+_stage_ the files with your changes and _commit_ your changes with
+git:
+
+```console
+$ git add packages/pygsti/my_package/*
+$ git commit
+```
+
+This will open up your text editor where you can write a _commit
+message_ describing what you've changed. Use this message to tell
+other developers what you did.
+
+A good commit message looks like this:
+
+```
+Short summary (ideally 50 characters or less)
+
+More detailed description, if necessary. It should be wrapped to
+72 characters. Try to be as descriptive as you can. Even if you
+think that the commit content is obvious, it may not be obvious
+to others. Add any description that is already present in the
+relevant issues; it should not be necessary to visit a webpage
+to check the history.
+
+The description section can have multiple paragraphs.
+
+Code examples can be embedded by indenting them with 4 spaces:
+
+    def Y(f):
+        def apply(y):
+            return f(lambda *args: y(y)(*args))
+        return (lambda x: x(x))(apply)
+    fac = lambda f: lambda n: (1 if n<2 else n*f(n-1))
+    Y(fac)(10)  # 10! = 3628800
+
+You can also add bullet points:
+
+- make a bullet point by starting the line with a dash (-)
+  or an asterisk (*)
+
+- wrap lines at 72 characters, and indent any additional lines
+  with 2 spaces for readability
+```
+
+Alternatively, for small commits, you can just write a summary
+message:
+
+```console
+$ git commit -a -m "Updated version number to v2.7.1.8"
+```
+
+#### Undoing Commits
+
+If you commit something and regret it later, you can roll it back:
+
+```console
+$ git reset HEAD~
+```
+
+(`HEAD~` is a shortcut for "the commit before last". You could go back
+further with something like `HEAD~3` to revert the last three
+commits.)
+
+Now your last commit is gone. Your changed files are still there, but
+unstaged. If you want, you can roll back the files, too:
+
+```console
+$ git checkout packages/pygsti/my_package
+```
+
+Be careful changing the past, though. Changing the history of a branch
+is all fine and dandy when it's only on your local machine, but **you
+shouldn't erase commits you've pushed to a remote repository!** Other
+developers might have used your committed changes in their own
+work. By changing history, you're pulling the rug out from under them!
+Don't be surprised if you get some angry emails...
 
 ### Update Your Branch
 
-*TODO*
+Somebody else might have made changes to pyGSTi while you were
+busy. Apply them to your local copy of `develop`:
+
+```console
+$ git checkout develop
+$ git pull --rebase
+```
+
+Now reapply your patch on top of the latest changes:
+
+```console
+$ git checkout feature-my-feature
+$ git rebase develop
+```
+
+Git will tell you if it finds a _conflict_ -- that is, if you and
+somebody else changed the same thing, and git can't figure out which
+one should really be there. You'll need to manually go to the
+conflicting code and resolve the conflict yourself, then continue with
+`git rebase --continue`.
+
+Once any conflicts are resolved, you should probably
+[run tests](#running-tests) again to make sure the new changes haven't
+broken your code's functionality. If they pass, your changes are ready
+to be added to pyGSTi.
+
+### Push Your Branch
+
+If you haven't already, push your changes:
+
+```console
+$ git push -u origin feature-my-feature
+```
+
+Now your local changes are mirrored in a branch on the remote git
+repository. You can still [make more changes](#commit-your-changes) if
+you want; they won't be sent to the remote branch until the next time
+you push.
+
+You can push to your topic branch as often as you like -- and if
+you're looking at a branch another developer is working on, you should
+be aware that _they_ will push to that branch as often as _they_
+like. You usually shouldn't push any changes to `develop` except
+[under certain circumstances](#minor-patches), and ordinary developers
+[cannot push](#repository) directly to `master` or `beta`. If you want
+to add your changes to these mainline branches, use a
+[pull request](#submit-a-pull-request).
 
 ### Submit a Pull Request
 
-*TODO*
+Ready to submit your contribution for inclusion in pyGSTi? Create a
+pull request. This tells other developers you're finished with the
+feature or bugfix you're working on and want to merge it into the
+mainline. Making a pull request also signals to other developers that
+code in the mainline has changed (or is about to), so pull requests
+are also a standard way to indicate to warn developers that there will
+be changes for them to integrate into their own work.
+
+To create a pull request, navigate to the
+[the pyGSTi Github page][pygsti]. Under the _Pull requests_ tab, press
+[_New pull request_][compare] in the upper-right-hand corner. You
+probably want to merge into `develop`, so set the _base_ branch to
+`develop` and set the _compare_ branch to your topic branch using the
+pull-down menus, then press _Create pull request_.
+
+Check over the changesets and make sure they're the changes you want
+to merge. Fill in some details about your potential patch including a
+meaningful title. When finished, press _Create pull request_. The core
+developers will be notified, and will review your submitted pull
+request before long.
 
 ### Get some Feedback
 
-*TODO*
+When you make a pull request, _another developer_ will assign themself
+to the request and review your patch. They'll make sure it passes
+tests (and therefore doesn't break necessary functionality) and
+conforms to pyGSTi's [conventions](#conventions). Code reviews are
+necessary to make sure that developers don't accidentally break
+things, but also as a way for the core developers to keep track of the
+changes happening to pyGSTi.
+
+If everything checks out, they will then merge your patch into
+`develop` (or whichever branch you're merging into). If things _don't_
+totally check out, the developer reviewing your pull request will
+leave a comment with suggestions for changes they'd like you to
+make. Some suggestions can be matters of opinion -- feel free to
+discuss these things in the pull request comments. Use your judgement
+and be reasonable. In any case, once your reviewer is satisfied, they
+will merge your patch. Great! Now you can go back to step 1. Lather,
+rinse, repeat.
+
+The core development team is small and has many very important things
+to do, probably. If it's been a while since you submitted your pull
+request and no-one's been assigned as a reviewer,
+[shoot them an email][email] to let them know.
+
+#### Merging Your Own Pull Request
+
+Circumstances can vary. You may have a patch that needs to be merged
+_now_, due to, say, time constraints or some other external factor. If
+you've got a good reason, you can certainly skip the code review and
+merge it into `develop` yourself. But don't make a habit of it. Use
+your judgement.
 
 ## Minor Patches
 
@@ -179,6 +388,13 @@ Likewise, here are a couple of changes that would definitely need a PR:
 * Fixing a bug
 * Making extensive changes to documentation across many units
 * Adding a missing test case or fixing a broken test
+
+There's also another alternative: if you're making a reasonably minor
+change that other developers should still be made aware of, consider
+making a [pull request](#submit-a-pull-request) and
+[merging it yourself](#merging-your-own-pull-request). That way, you
+can still give other developers a way to keep track of what you've
+changed.
 
 ## Documentation
 
@@ -344,24 +560,31 @@ supply:
 [branch:beta]: /pyGSTio/pyGSTi/tree/beta
 [branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [branch:master]: /pyGSTio/pyGSTi/tree/master
+[compare]: /pyGSTio/pyGSTi/compare/develop...
 [contributing.md]: /pyGSTio/pyGSTi/blob/master/CONTRIBUTING.md
+[email]: mailto:pygsti@sandia.gov
 [issue-tracker]: /pyGSTio/pyGSTi/issues
 [new-issue]: /pyGSTio/pyGSTi/issues/new
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
+[pygsti]: /pyGSTio/pyGSTi
 [pygstio]: /pyGSTio
+[test-packages]: /pyGSTio/pyGSTi/tree/master/test/test_packages
 
 [editorconfig]: https://editorconfig.org/
 [f8-codes]: http://flake8.pycqa.org/en/latest/user/error-codes.html
 [flake8]: http://flake8.pycqa.org/en/latest/
-[gitbook]: https://git-scm.com/book/en/v2
 [gitbook:branching]: https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows
 [gitbook:setup]: https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
+[gitbook]: https://git-scm.com/book/en/v2
+[nose]: https://nose.readthedocs.io/en/latest/
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
 [pep8-codes]: https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
 [pep8]: https://www.python.org/dev/peps/pep-0008/
-[python:venv]: https://docs.python.org/3/tutorial/venv.html
 [python:style]: https://docs.python-guide.org/writing/style/
+[python:unittest]: https://docs.python.org/3/library/unittest.html
+[python:venv]: https://docs.python.org/3/tutorial/venv.html
 [readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
+[tdd]: https://www.obeythetestinggoat.com/pages/book.html#toc
 [travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
 
 [~bug]: https://img.shields.io/badge/-bug-fc2929.svg
