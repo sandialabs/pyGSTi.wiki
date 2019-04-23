@@ -49,19 +49,94 @@ want to check the relevant heading in this section.
 
 ### Setting Up a Development Environment
 
-*TODO*
+pyGSTi developers may use whatever operating system they choose, but
+out of convenience, this guide will use example commands for Linux and
+OS X platforms.
+
+If you don't have **python 3.7**, **pip**, and **git** installed,
+install them using your OS's package manager.
+
+You'll need to have **python 3.7** installed. Check your python
+version and ensure you're using at least 3.7:
+
+```console
+$ python3 -V
+Python 3.7.2
+```
+
+pyGSTi developers use **git** to collaborate on development. If you
+haven't used git before, you may want to take a moment to
+[learn about git][gitbook] -- or at the very least, go through
+[first-time git setup][gitbook:setup].
+
+You may also want to take a moment to
+[configure your editor or IDE](#useful-tools).
 
 ### Clone the pyGSTi Repository
 
-*TODO*
+To be able to contribute code, you need to clone the pyGSTi
+repository:
+
+```console
+$ git clone https://github.com/pyGSTio/pyGSTi.git
+```
+
+pyGSTi uses [the unstable `develop` branch](#repository) for active
+development. Switch to it now:
+
+```console
+$ cd pyGSTi/
+$ git checkout develop
+```
+
+From `develop`, you should switch to a [topic branch](#repository) for
+your work. Name it something descriptive, starting with `feature-` or
+`bugfix-` if you're working on a new feature or a bugfix,
+respectively:
+
+```console
+$ git checkout -b feature-my-feature
+```
+
+This branch will only exist locally on your machine until you
+[push it to the remote repository](#submit-a-pull-request), so don't
+worry about making changes that could mess up other developers' work.
 
 ### Install Development Dependencies
 
-*TODO*
+You'll most likely want to create and activate a **python**
+[virtual environment][python:venv] to manage pyGSTi and its
+dependencies:
+
+```console
+$ python3 -m venv local/3.7
+$ source local/3.7/bin/activate
+```
+
+_(The exact command to activate a virtual environment may vary
+depending on your shell)_
+
+pyGSTi has a number of optional dependencies. In order to
+[run all tests](#running-tests), developers should install pyGSTi with
+**all** optional dependencies with **pip**:
+
+```console
+$ pip install -e .[complete]
+```
 
 ### Write Your Code
 
-*TODO*
+Now you can get down to business and add/edit code. Since you're on
+your own branch, you're free to write whatever you want, but if you're
+planning on submitting your change back for inclusion in pyGSTi, keep
+a few things in mind:
+
+* Code [pythonically][python:style]!
+* [Document](#code--api-documentation) what you write, and update
+  documentation for everything affected by your contribution.
+* Try to follow our [style conventions](#style).
+* Include [tests](#running-tests) that fail without your code, and
+  pass with it.
 
 ### Running Tests
 
@@ -190,7 +265,7 @@ release, they will manually merge it from `beta` into
 [`master`][branch:master] and push a new tag.
 
 pyGSTi developers use a typical branching workflow. To learn more, the
-[git book][gitbook-branching] has a relevant section. But the gist of
+[git book][gitbook:branching] has a relevant section. But the gist of
 it is this:
 
 * Developers branch off of `develop` when creating topic branches
@@ -266,24 +341,28 @@ supply:
 
 *TODO*
 
-[pygstio]: /pyGSTio
+[branch:beta]: /pyGSTio/pyGSTi/tree/beta
+[branch:develop]: /pyGSTio/pyGSTi/tree/develop
+[branch:master]: /pyGSTio/pyGSTi/tree/master
 [contributing.md]: /pyGSTio/pyGSTi/blob/master/CONTRIBUTING.md
 [issue-tracker]: /pyGSTio/pyGSTi/issues
 [new-issue]: /pyGSTio/pyGSTi/issues/new
-[branch:master]: /pyGSTio/pyGSTi/tree/master
-[branch:beta]: /pyGSTio/pyGSTi/tree/beta
-[branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
+[pygstio]: /pyGSTio
 
-[pep8]: https://www.python.org/dev/peps/pep-0008/
-[pep8-codes]: https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
+[editorconfig]: https://editorconfig.org/
 [f8-codes]: http://flake8.pycqa.org/en/latest/user/error-codes.html
 [flake8]: http://flake8.pycqa.org/en/latest/
-[editorconfig]: https://editorconfig.org/
-[travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
-[readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
+[gitbook]: https://git-scm.com/book/en/v2
+[gitbook:branching]: https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows
+[gitbook:setup]: https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
-[gitbook-branching]: https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows
+[pep8-codes]: https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
+[pep8]: https://www.python.org/dev/peps/pep-0008/
+[python:venv]: https://docs.python.org/3/tutorial/venv.html
+[python:style]: https://docs.python-guide.org/writing/style/
+[readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
+[travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
 
 [~bug]: https://img.shields.io/badge/-bug-fc2929.svg
 [bug]: /pyGSTio/pyGSTi/labels/bug
