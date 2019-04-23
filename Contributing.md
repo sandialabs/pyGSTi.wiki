@@ -48,6 +48,10 @@ contribution to pyGSTi, but if you're not sure how to use the
 guidelines and [conventions](#conventions) of the project, you might
 want to check the relevant heading in this section.
 
+pyGSTi developers use a fairly typical
+[branching git workflow][gitbook:branching]. This section will
+explain how to use this workflow in detail.
+
 ### Setting Up a Development Environment
 
 pyGSTi developers may use whatever operating system they choose, but
