@@ -20,6 +20,7 @@ please refer to the
 * [Commit Your Changes](#commit-your-changes)
 * [Running Tests](#running-tests)
 * [Update Your Branch](#update-your-branch)
+* [Push Your Branch](#push-your-branch)
 * [Submit a Pull Request](#submit-a-pull-request)
 * [Get some Feedback](#get-some-feedback)
 
@@ -104,8 +105,8 @@ $ git checkout -b feature-my-feature
 ```
 
 This branch will only exist locally on your machine until you
-[push it to the remote repository](#submit-a-pull-request), so don't
-worry about making changes that could mess up other developers' work.
+[push it to the remote repository](#push-your-branch), so don't worry
+about making changes that could mess up other developers' work.
 
 ### Install Development Dependencies
 
@@ -118,8 +119,7 @@ $ python3 -m venv local/3.7
 $ source local/3.7/bin/activate
 ```
 
-_(The exact command to activate a virtual environment may vary
-depending on your shell)_
+_(These commands may vary depending on your python version and shell)_
 
 pyGSTi has a number of optional dependencies. In order to
 [run all tests](#running-tests), developers should install pyGSTi with
@@ -141,8 +141,8 @@ a few things in mind:
   documentation for everything affected by your contribution.
 * Try to follow our [conventions](#conventions) for organization,
   style, and documentation.
-* Include [tests](#running-tests) that fail without your code, and
-  pass with it.
+* Include [tests](#write-tests) that fail without your code, and pass
+  with it.
 
 ### Write Tests
 
@@ -157,7 +157,8 @@ appropriate sub-module under `test_packages`.
 Many developers find it useful to write tests first, then write
 implementations that pass their tests; this is called
 [test-driven development][tdd] and is a useful strategy, but can be
-tricky in practice. By no means is test-driven development required.
+tricky in practice. By no means is test-driven development required to
+contribute to pyGSTi.
 
 ### Running Tests
 
@@ -239,6 +240,9 @@ message:
 $ git commit -a -m "Updated version number to v2.7.1.8"
 ```
 
+If you're finding it tiresome to write long commit messages describing
+all your changes, consider making smaller commits more often.
+
 #### Undoing Commits
 
 If you commit something and regret it later, you can roll it back:
@@ -319,11 +323,11 @@ to add your changes to these mainline branches, use a
 
 Ready to submit your contribution for inclusion in pyGSTi? Create a
 pull request. This tells other developers you're finished with the
-feature or bugfix you're working on and want to merge it into the
-mainline. Making a pull request also signals to other developers that
-code in the mainline has changed (or is about to), so pull requests
-are also a standard way to indicate to warn developers that there will
-be changes for them to integrate into their own work.
+thing you're working on and want to merge it into the mainline. Making
+a pull request also signals to other developers that code in the
+mainline has changed (or is about to), so pull requests are also a
+standard way to indicate to warn developers that there will be changes
+for them to integrate into their own work.
 
 To create a pull request, navigate to the
 [the pyGSTi Github page][pygsti]. Under the _Pull requests_ tab, press
@@ -340,18 +344,18 @@ request before long.
 
 ### Get some Feedback
 
-When you make a pull request, _another developer_ will assign themself
-to the request and review your patch. They'll make sure it passes
-tests (and therefore doesn't break necessary functionality) and
-conforms to pyGSTi's [conventions](#conventions). Code reviews are
-necessary to make sure that developers don't accidentally break
-things, but also as a way for the core developers to keep track of the
-changes happening to pyGSTi.
+When you make a pull request, a core developer will assign themself to
+the request and review your patch. They'll make sure it passes tests
+(and therefore doesn't break necessary functionality) and conforms to
+pyGSTi's [conventions](#conventions). Code reviews are necessary to
+make sure that developers don't accidentally break things, but also as
+a way for the core developers to keep track of the changes happening
+to pyGSTi.
 
-If everything checks out, they will then merge your patch into
-`develop` (or whichever branch you're merging into). If things _don't_
-totally check out, the developer reviewing your pull request will
-leave a comment with suggestions for changes they'd like you to
+If everything checks out, your reviewer will then merge your patch
+into `develop` (or whichever branch you're merging into). If things
+_don't_ totally check out, the developer reviewing your pull request
+will leave a comment with suggestions for changes they'd like you to
 make. Some suggestions can be matters of opinion -- feel free to
 discuss these things in the pull request comments. Use your judgement
 and be reasonable. In any case, once your reviewer is satisfied, they
@@ -565,14 +569,14 @@ supply:
 [branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [branch:master]: /pyGSTio/pyGSTi/tree/master
 [compare]: /pyGSTio/pyGSTi/compare/develop...
-[contributing.md]: /pyGSTio/pyGSTi/blob/master/CONTRIBUTING.md
+[contributing.md]: /pyGSTio/pyGSTi/blob/develop/CONTRIBUTING.md
 [email]: mailto:pygsti@sandia.gov
 [issue-tracker]: /pyGSTio/pyGSTi/issues
 [new-issue]: /pyGSTio/pyGSTi/issues/new
-[notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
+[notebooks]: /pyGSTio/pyGSTi/tree/develop/jupyter_notebooks
 [pygsti]: /pyGSTio/pyGSTi
 [pygstio]: /pyGSTio
-[test-packages]: /pyGSTio/pyGSTi/tree/master/test/test_packages
+[test-packages]: /pyGSTio/pyGSTi/tree/develop/test/test_packages
 
 [editorconfig]: https://editorconfig.org/
 [f8-codes]: http://flake8.pycqa.org/en/latest/user/error-codes.html
