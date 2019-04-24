@@ -514,6 +514,7 @@ pyGSTi follows the [PEP8 style guide][pep8], with a few notable exceptions:
 | E265               | block comment should start with '# '                          | `autopep8` will not fix instances of commented-out code |
 | E266               | too many leading '#' for block comment                        | Useful for indicating commented-out code                |
 | E402               | module level import not at top of file                        | Used for a few workarounds to python 2-3 compatibility  |
+| E501\*             | line too long (> 79 characters)                               | Extended limit to 120 characters, see footnote          |
 | E701               | multiple statements on one line (colon)                       | More readable for scientific programming                |
 | E702               | multiple statements on one line (semicolon)                   | ''                                                      |
 | E704               | multiple statements on one line (def)                         | ''                                                      |
@@ -524,6 +525,8 @@ pyGSTi follows the [PEP8 style guide][pep8], with a few notable exceptions:
 | [F401][f8-codes]   | module imported but unused                                    | Major namespace refactor planned, TBD                   |
 | [F403][f8-codes]   | 'from module import *' used; unable to detect undefined names | ''                                                      |
 | [F405][f8-codes]   | name may be undefined, or defined from star imports: module   | ''                                                      |
+
+_\*still enforced, with an extended length limit of 120 characters_
 
 #### Docstring Style
 
