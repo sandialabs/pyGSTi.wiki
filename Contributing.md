@@ -546,7 +546,7 @@ pyGSTi uses the [numpydoc][numpydoc] docstring style convention.
 
 #### Useful Tools
 
-pyGSTi includes configuration for [flake8][flake8] and
+pyGSTi includes configuration for [flake8][flake8] linting and
 [editorconfig][editorconfig], which can be used by your editor to
 highlight errors and automatically apply basic formatting on save. We
 recommend all pyGSTi contributors take 5 minutes to configure their
@@ -555,31 +555,42 @@ editors to use the included configurations.
 If you use one of the following editors, there are a few packages or
 plugins that you may want to install to use the configurations we
 supply:
+
 * emacs packages:
   * [editorconfig](https://melpa.org/#/editorconfig)
   * [elpy](https://melpa.org/#/elpy) for flake8 (and other useful tools)
+  * [py-autopep8](https://melpa.org/#/py-autopep8)
 * vim plugins:
   * [editorconfig-vim](https://github.com/editorconfig/editorconfig-vim#readme)
   * [vim-flake8](https://github.com/nvie/vim-flake8#readme)
+  * Set `formatprg=autopep8` in your vimrc to use autopep8 as a formatter
 * Visual Studio Code:
   * [EditorConfig for VS Code](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
   * If installed, flake8 is [enabled by default](https://code.visualstudio.com/docs/python/linting#_flake8)
-* VisualStudio:
-  * Ships with [EditorConfig](https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes-v15.0#coding-convention-support-through-editorconfig).
+  * Set `"python.formatting.provider": "autopep8"` to use autopep8 as a formatter
 * PyCharm:
   * Ships with EditorConfig.
-  * No flake8 support is available, but may be configured as an external tool.
+  * No flake8 or autopep8 support is available, but may be configured as external tools.
 * atom plugins:
   * [atom-editorconfig](https://github.com/sindresorhus/atom-editorconfig#readme)
   * [linter-flake8](https://github.com/AtomLinter/linter-flake8)
+  * [atom-python-autopep8](https://github.com/markbaas/atom-python-autopep8)
 * Sublime Text packages:
   * [editorconfig-sublime](https://github.com/sindresorhus/editorconfig-sublime#readme)
   * [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter) + [SublimeLinter-flake8](https://github.com/SublimeLinter/SublimeLinter-flake8)
+  * [pythonpep8autoformat](https://bitbucket.org/StephaneBunel/pythonpep8autoformat)
+
+pyGSTi also includes an [auto-formatter script][autoformat.sh] that
+wraps [`autopep8`][autopep8]. Developers can use this to automatically
+format a given file or module. Be advised that this script will only
+fix minor style errors like whitespace. Semantic errors must be fixed
+manually.
 
 ### Testing
 
 *TODO*
 
+[autoformat.sh]: /pyGSTio/pyGSTi/blob/develop/scripts/autoformat.sh
 [branch:beta]: /pyGSTio/pyGSTi/tree/beta
 [branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [branch:master]: /pyGSTio/pyGSTi/tree/master
@@ -593,6 +604,7 @@ supply:
 [pygstio]: /pyGSTio
 [test-packages]: /pyGSTio/pyGSTi/tree/develop/test/test_packages
 
+[autopep8]: https://github.com/hhatto/autopep8
 [editorconfig]: https://editorconfig.org/
 [f8-codes]: http://flake8.pycqa.org/en/latest/user/error-codes.html
 [flake8]: http://flake8.pycqa.org/en/latest/
