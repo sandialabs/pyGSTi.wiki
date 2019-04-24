@@ -696,20 +696,20 @@ On `beta` and `master`, TravisCI will:
 [Pull requests](#submit-a-pull-request) will run the CI routine for
 the branch being merged into.
 
-[autoformat.sh]: /pyGSTio/pyGSTi/blob/develop/scripts/autoformat.sh
+[autoformat.sh]: /pyGSTio/pyGSTi/blob/master/scripts/autoformat.sh
 [branch:beta]: /pyGSTio/pyGSTi/tree/beta
 [branch:develop]: /pyGSTio/pyGSTi/tree/develop
 [branch:master]: /pyGSTio/pyGSTi/tree/master
 [compare]: /pyGSTio/pyGSTi/compare/develop...
-[contributing.md]: /pyGSTio/pyGSTi/blob/develop/CONTRIBUTING.md
+[contributing.md]: /pyGSTio/pyGSTi/blob/master/CONTRIBUTING.md
 [email]: mailto:pygsti@sandia.gov
 [issue-tracker]: /pyGSTio/pyGSTi/issues
 [legacyio.py]: /pyGSTio/pyGSTi/blob/master/packages/pygsti/io/legacyio.py
 [new-issue]: /pyGSTio/pyGSTi/issues/new
-[notebooks]: /pyGSTio/pyGSTi/tree/develop/jupyter_notebooks
+[notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
 [pygsti]: /pyGSTio/pyGSTi
 [pygstio]: /pyGSTio
-[test-packages]: /pyGSTio/pyGSTi/tree/develop/test/test_packages
+[test-packages]: /pyGSTio/pyGSTi/tree/master/test/test_packages
 
 [autopep8]: https://github.com/hhatto/autopep8
 [coverage:exclude]: https://coverage.readthedocs.io/en/coverage-4.2/excluding.html
