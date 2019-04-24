@@ -40,6 +40,11 @@ please refer to the
   * [Useful Tools](#useful-tools)
 * [Organization](#organization)
 * [Testing](#testing)
+  * [Unit Tests](#unit-tests)
+  * [Functional Tests](#functional-tests)
+  * [Integration Tests](#integration-tests)
+  * [Regression Tests](#regression-tests)
+  * [Continuous Integration](#continuous-integration)
 
 ## Workflow
 
@@ -588,7 +593,75 @@ manually.
 
 ### Testing
 
+pyGSTi includes a range of static tests which developers can use to
+ensure that new changes don't break functionality in unexpected ways.
+
+#### Unit Tests
+
+Most pyGSTi units should have unit tests. Generally, unit tests
+should:
+
+* Assert tested code is _correct_ by checking the results of a test
+  against an expected state
+* Assert tested code is _complete_ by testing all expected
+  functionality of the covered unit
+* Avoid testing functionality of other units by [mocking][python:mock]
+  where applicable
+* Check that the covered unit raises any and all expected exceptions
+  whenever it should
+* Cover edge cases
+* Run fairly quickly (usually no more than 0.1 seconds per test)
+
+Some things don't need unit tests. These include:
+
+* Throw-away or placeholder code
+* Code interacting with external systems (see
+  [integration tests](#integration-tests))
+* GUI code
+* Jupyter notebooks
+
+But the above list is not exhaustive. Use your judgement, and when in
+doubt, test it.
+
+Patches submitted as [pull requests](#submit-a-pull-request) should
+_add_ unit tests for new functionality and _change_ unit tests for
+changing functionality. Code that doesn't need unit tests should be
+[excluded from coverage analysis][coverage:exclude].
+
+#### Functional Tests
+
+In addition to unit tests, pyGSTi contains functional tests, which
+simply check that a particular use case works as expected. Functional
+tests treat the underlying unit(s) as a "black box" and should avoid
+[mocking][python:mock] any functionality below the tested case.
+
+Functional tests are not required, but developers may wish to add them
+as an additional safety net to catch future changes altering the way a
+user interacts with their code.
+
+#### Integration Tests
+
+Any new feature that relies on an external system or API should
+include integration tests and a documented test procedure.
+
+For now, pyGSTi has no such features, nor is it expected to.
+
+#### Regression Tests
+
+pyGSTi has several objects that it can serialize to the disk. As the
+project grows, those file formats change, so tests are needed to check
+if things serialized with an old version can still be read. We call
+these "regression tests," which is a small but convenient abuse of
+terminology.
+
+Patches that cause regression tests to fail should update the
+[legacy I/O adapter][legacyio.py] in order to be able to load older
+versions.
+
+#### Continuous Integration
+
 *TODO*
+
 
 [autoformat.sh]: /pyGSTio/pyGSTi/blob/develop/scripts/autoformat.sh
 [branch:beta]: /pyGSTio/pyGSTi/tree/beta
@@ -598,6 +671,7 @@ manually.
 [contributing.md]: /pyGSTio/pyGSTi/blob/develop/CONTRIBUTING.md
 [email]: mailto:pygsti@sandia.gov
 [issue-tracker]: /pyGSTio/pyGSTi/issues
+[legacyio.py]: /pyGSTio/pyGSTi/blob/master/packages/pygsti/io/legacyio.py
 [new-issue]: /pyGSTio/pyGSTi/issues/new
 [notebooks]: /pyGSTio/pyGSTi/tree/develop/jupyter_notebooks
 [pygsti]: /pyGSTio/pyGSTi
@@ -605,6 +679,7 @@ manually.
 [test-packages]: /pyGSTio/pyGSTi/tree/develop/test/test_packages
 
 [autopep8]: https://github.com/hhatto/autopep8
+[coverage:exclude]: https://coverage.readthedocs.io/en/coverage-4.2/excluding.html
 [editorconfig]: https://editorconfig.org/
 [f8-codes]: http://flake8.pycqa.org/en/latest/user/error-codes.html
 [flake8]: http://flake8.pycqa.org/en/latest/
@@ -615,6 +690,7 @@ manually.
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
 [pep8-codes]: https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
 [pep8]: https://www.python.org/dev/peps/pep-0008/
+[python:mock]: https://docs.python.org/3/library/unittest.mock.html
 [python:style]: https://docs.python-guide.org/writing/style/
 [python:unittest]: https://docs.python.org/3/library/unittest.html
 [python:venv]: https://docs.python.org/3/tutorial/venv.html
