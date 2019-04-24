@@ -660,8 +660,31 @@ versions.
 
 #### Continuous Integration
 
-*TODO*
+pyGSTi uses [TravisCI][travisci] to automatically run tests and
+generate reports. When code is pushed to the pyGSTi repository, a new
+CI build is started automatically. The specific script run by CI
+depends on the branch.
 
+On `develop`, TravisCI will:
+
+1. Lint the code for critical errors (syntax errors & undefined names)
+2. Lint the code for [style](#code-style)
+   * This is for information only and **will not** cause the build to
+     fail
+3. Run all tests on python 3.7
+4. Push the changes to `beta`
+   * This is not run for pull requests
+
+On `beta` and `master`, TravisCI will:
+
+1. Lint the code for both critical errors and [style](#code-style)
+   * Failing this **will** cause the build to fail
+2. Run all tests on python 3.7
+3. Run all tests on python 3.5
+4. Run all tests on python 2.7
+
+[Pull requests](#submit-a-pull-request) will run the CI routine for
+the branch being merged into.
 
 [autoformat.sh]: /pyGSTio/pyGSTi/blob/develop/scripts/autoformat.sh
 [branch:beta]: /pyGSTio/pyGSTi/tree/beta
