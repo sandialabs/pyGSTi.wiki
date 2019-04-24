@@ -503,7 +503,19 @@ it is this:
 
 ### Style
 
-*TODO*
+Keeping pyGSTi written in a consistent style makes code easier to
+read, easier to understand, easier to debug, and easier to
+maintain. [Pull requests](#submit-a-pull-request) will **not** be
+rejected for failing to meet style guidelines; TravisCI will lint
+style on pull requests, but a failed style lint will not fail the
+build. However, releases are required to meet style guidelines, so
+your code may be automatically formatted before being included in a
+release.
+
+No one would reasonably expect any developer to code with consistent
+style on their own. Instead, we strongly encourage developers to
+[configure their editors](#useful-tools) with the configurations we
+supply.
 
 #### Code Style
 
