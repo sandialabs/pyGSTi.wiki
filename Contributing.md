@@ -1,8 +1,13 @@
 # Contributing to pyGSTi
 
-The pyGSTi project uses a simple & flexible branching git
-workflow. Members of the [pyGSTio group][pygstio] should use this
-document as a guide to making contributions to the pyGSTi codebase.
+This document serves to describe some of the common practices,
+procedures, and conventions followed by pyGSTi developers. Members of
+the [pyGSTio group][pygstio] should use this document as a guide to
+making contributions to the pyGSTi codebase.
+
+Don't think of these guidelines as _rules._ They won't be enforced and
+are subject to change. Rather, consider them _tips_ on how to make
+developing pyGSTi easier and more fruitful for everyone involved.
 
 _These guidelines do not apply to contributors outside of the
 [pyGSTio group][pygstio]. If you're an external contributor to pyGSTi,
@@ -10,7 +15,7 @@ please refer to the
 [general contributor guidelines][contributing.md]._
 
 _Elements of this guide have been adapted from the
-[Ruby on Rails contributor guide][rails-guide]_
+[Ruby on Rails contributor guide][rails-guide]._
 
 ## Contents
 
@@ -57,9 +62,10 @@ contribution to pyGSTi, but if you're not sure how to use the
 guidelines and [conventions](#conventions) of the project, you might
 want to check the relevant heading in this section.
 
-pyGSTi developers use a fairly typical
-[branching git workflow][gitbook:branching]. This section will
-explain how to use this workflow in detail.
+pyGSTi developers use a simple & flexible
+[branching git workflow][gitbook:branching]. This section will explain
+in detail how to you can use this workflow when making a contribution
+to pyGSTi.
 
 ### Setting Up a Development Environment
 
