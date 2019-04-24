@@ -9,6 +9,9 @@ _These guidelines do not apply to contributors outside of the
 please refer to the
 [general contributor guidelines][contributing.md]._
 
+_Elements of this guide have been adapted from the
+[Ruby on Rails contributor guide][rails-guide]_
+
 ## Contents
 
 [Workflow](#workflow)
@@ -717,6 +720,7 @@ the branch being merged into.
 [python:style]: https://docs.python-guide.org/writing/style/
 [python:unittest]: https://docs.python.org/3/library/unittest.html
 [python:venv]: https://docs.python.org/3/tutorial/venv.html
+[rails-guide]: https://edgeguides.rubyonrails.org/contributing_to_ruby_on_rails.html
 [readthedocs]: https://pygsti.readthedocs.io/en/latest/index.html
 [tdd]: https://www.obeythetestinggoat.com/pages/book.html#toc
 [travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
