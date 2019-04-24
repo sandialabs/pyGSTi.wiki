@@ -181,8 +181,9 @@ accidentally broken existing functionality in pyGSTi. The full suite
 of tests can take a long time to run, but it's not customary to run
 all tests before pushing changes. As a compromise, test what your code
 obviously affects. If all tests pass, that's enough to make a
-[pull request](#submit-a-pull-request). We use TravisCI to run the
-full test suite on each pull request as a safety net.
+[pull request](#submit-a-pull-request). We use
+[TravisCI](#continuous-integration) to run the full test suite on each
+pull request as a safety net.
 
 #### All Tests
 
@@ -371,7 +372,7 @@ into `develop` (or whichever branch you're merging into). If things
 _don't_ totally check out, the developer reviewing your pull request
 will leave a comment with suggestions for changes they'd like you to
 make. Some suggestions can be matters of opinion -- feel free to
-discuss these things in the pull request comments. Use your judgement
+discuss these things in the pull request comments. Use your judgment
 and be reasonable. In any case, once your reviewer is satisfied, they
 will merge your patch. Great! Now you can go back to step 1. Lather,
 rinse, repeat.
@@ -387,7 +388,7 @@ Circumstances can vary. You may have a patch that needs to be merged
 _now_, due to, say, time constraints or some other external factor. If
 you've got a good reason, you can certainly skip the code review and
 merge it into `develop` yourself. But don't make a habit of it. Use
-your judgement.
+your judgment.
 
 ## Minor Patches
 
@@ -421,7 +422,7 @@ changed.
 ## Documentation
 
 We rely on our contributors to keep our documentation correct,
-constistent, usable, and up-to-date. If you have additions or
+consistent, usable, and up-to-date. If you have additions or
 corrections to add to our project's documentation, we have a couple of
 resources available to you.
 
@@ -439,7 +440,7 @@ If a function, class, or module has an outdated docstring, please fix
 it and push the revised documentation directly to
 [`develop`][branch:develop]. The only exceptions to this are patches
 adding or fixing docstrings for a large number of units, which should
-be accompanied by a pull request -- use your judgement.
+be accompanied by a pull request -- use your judgment.
 
 Docstrings in pyGSTi will be parsed to compile the project's
 documentation on [Read the Docs][readthedocs]. When adding or editing
@@ -520,11 +521,11 @@ it is this:
 Keeping pyGSTi written in a consistent style makes code easier to
 read, easier to understand, easier to debug, and easier to
 maintain. [Pull requests](#submit-a-pull-request) will **not** be
-rejected for failing to meet style guidelines; TravisCI will lint
-style on pull requests, but a failed style lint will not fail the
-build. However, releases are required to meet style guidelines, so
-your code may be automatically formatted before being included in a
-release.
+rejected for failing to meet style guidelines;
+[TravisCI](#continuous-integration) will lint style on pull requests,
+but a failed style lint will not fail the build. However, releases are
+required to meet style guidelines, so your code may be automatically
+formatted before being included in a release.
 
 No one would reasonably expect any developer to code with consistent
 style on their own. Instead, we strongly encourage developers to
@@ -629,7 +630,7 @@ Some things don't need unit tests. These include:
 * GUI code
 * Jupyter notebooks
 
-But the above list is not exhaustive. Use your judgement, and when in
+But the above list is not exhaustive. Use your judgment, and when in
 doubt, test it.
 
 Patches submitted as [pull requests](#submit-a-pull-request) should
