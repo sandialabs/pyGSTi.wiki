@@ -732,19 +732,17 @@ the branch being merged into.
 [tdd]: https://www.obeythetestinggoat.com/pages/book.html#toc
 [travisci]: https://travis-ci.org/pyGSTio/pyGSTi/
 
-[~bug]: https://img.shields.io/badge/-bug-fc2929.svg
+[~bug]: https://img.shields.io/badge/-bug-ff4444.svg
 [bug]: /pyGSTio/pyGSTi/labels/bug
-[~docs]: https://img.shields.io/badge/-docs-bfd4f2.svg
+[~docs]: https://img.shields.io/badge/-docs-33b5e5.svg
 [docs]: /pyGSTio/pyGSTi/labels/docs
 [~duplicate]: https://img.shields.io/badge/-duplicate-ccc.svg
 [duplicate]: /pyGSTio/pyGSTi/labels/duplicate
-[~enhancement]: https://img.shields.io/badge/-enhancement-84b6eb.svg
+[~enhancement]: https://img.shields.io/badge/-enhancement-00c851.svg
 [enhancement]: /pyGSTio/pyGSTi/labels/enhancement
-[~help-wanted]: https://img.shields.io/badge/-help_wanted-159818.svg
+[~help-wanted]: https://img.shields.io/badge/-help_wanted-aa66cc.svg
 [help-wanted]: /pyGSTio/pyGSTi/labels/help%20wanted
-[~invalid]: https://img.shields.io/badge/-invalid-e6e6e6.svg
-[invalid]: /pyGSTio/pyGSTi/labels/invalid
-[~question]: https://img.shields.io/badge/-question-cc317c.svg
+[~question]: https://img.shields.io/badge/-question-aa66cc.svg
 [question]: /pyGSTio/pyGSTi/labels/question
-[~wontfix]: https://img.shields.io/badge/-wontfix-fff.svg
+[~wontfix]: https://img.shields.io/badge/-wontfix-ccc.svg
 [wontfix]: /pyGSTio/pyGSTi/labels/wontfix
