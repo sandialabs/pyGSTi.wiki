@@ -42,6 +42,7 @@ _Elements of this guide have been adapted from the
 
 [Conventions](#conventions)
 * [Repository](#repository)
+  * [Releases](#releases)
 * [Style](#style)
   * [Code Style](#code-style)
   * [Docstring Style](#docstring-style)
@@ -516,6 +517,13 @@ it is this:
   [pull request](#submit-a-pull-request) which should be reviewed by
   another developer.
 
+#### Releases
+
+[Releases][releases] of pyGSTi are hosted on [PyPI][pypi] and are
+numbered using [semantic versioning](Versioning). Developers should
+follow the [release guide](Release) when preparing to deploy a new
+release of pyGSTi.
+
 ### Style
 
 Keeping pyGSTi written in a consistent style makes code easier to
@@ -709,6 +717,7 @@ the branch being merged into.
 [notebooks]: /pyGSTio/pyGSTi/tree/master/jupyter_notebooks
 [pygsti]: /pyGSTio/pyGSTi
 [pygstio]: /pyGSTio
+[releases]: /pyGSTio/pyGSTi/releases
 [test-packages]: /pyGSTio/pyGSTi/tree/master/test/test_packages
 
 [autopep8]: https://github.com/hhatto/autopep8
@@ -723,6 +732,7 @@ the branch being merged into.
 [numpydoc]: https://numpydoc.readthedocs.io/en/latest/format.html
 [pep8-codes]: https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
 [pep8]: https://www.python.org/dev/peps/pep-0008/
+[pypi]: https://pypi.org/project/pyGSTi/
 [python:mock]: https://docs.python.org/3/library/unittest.mock.html
 [python:style]: https://docs.python-guide.org/writing/style/
 [python:unittest]: https://docs.python.org/3/library/unittest.html

@@ -41,7 +41,7 @@ Where:
 You can check the installed version of pyGSTi like this:
 
 ```console
-$ python -c "import pygsti; print(pygsti.__version__)" 2>/dev/null ⏎
+$ python -c "import pygsti; print(pygsti.__version__)" 2>/dev/null
 0.9.7.4.dev105+g844d62ec
 ```
 
