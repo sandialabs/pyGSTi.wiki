@@ -6,7 +6,7 @@ version of pyGSTi_
 pyGSTi uses a modified semantic versioning numbering
 system. [Releases][releases] are numbered like this:
 
-<p align="center">`v[official].[major].[minor].[patch]`</p>
+<p align="center"><code>v[official].[major].[minor].[patch]</code></p>
 
 Where:
 
@@ -27,7 +27,7 @@ release. pyGSTi uses [setuptools-scm][setuptools-scm] internally to determine
 the current version number. On an unstable development version of pyGSTi, the
 current version number looks like this:
 
-<p align="center">`[next_version].dev[distance]+g[revision]`<p>
+<p align="center"><code>[next_version].dev[distance]+g[revision]</code></p>
 
 Where:
 
