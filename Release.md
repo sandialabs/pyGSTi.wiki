@@ -5,16 +5,24 @@ pyGSTi:
 
 1. **Merge `beta` into `master`.**
 
-   Merge the content of the release into `master`. There may be hotfixes or
-   other small patches in `master` which aren't in `beta` or `develop` -- keep
-   needed hotfixes, and remove unneeded ones.
+    Merge the content of the release into `master`. There may be hotfixes or
+    other small patches in `master` which aren't in `beta` or `develop` -- keep
+    needed hotfixes, and remove unneeded ones.
 
 2. **Make sure this version of `master` is what you want to release.**
 
-3. **Push `master` to the remote repository.**
+    You can use `git diff origin/master` to compare your branch with the last
+    release.
 
-4. **Create a new tag with the incremented version number for the release.**
+3. **Create a new tag with the incremented version number for the release.**
 
-5. **Push the new tag to the remote repository.**
+    Use `git tag -a $VERSION`, where `$VERSION` is the incremented
+    [version number](Versioning), like `v0.9.7.5`.
 
-6. **Watch the CI build. Make sure it passes and deploys the new version to PyPI.**
+3. **Push `master` and the new tag to the remote repository.**
+
+    Use `git push --tags origin master`. Only core pyGSTi developers can push to
+    `master` -- you'll be informed if you don't have sufficient permissions.
+
+5. **Watch the CI build. Make sure it passes and deploys the new version to
+   PyPI.**
