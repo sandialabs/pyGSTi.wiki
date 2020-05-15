@@ -119,6 +119,13 @@ respectively:
 $ git checkout -b feature-my-feature
 ```
 
+If your branch is associated with a specific issue in the
+[issue tracker][issue-tracker], it can be helpful to prefix the branch
+name with the number of that issue (i.e. `42-bugfix-fixing-bug` for a
+branch fixing bug #42 in the tracker.) This helps contributors track
+progress on specific issues, and lets maintainers know when an old
+branch can be safely deleted.
+
 This branch will only exist locally on your machine until you
 [push it to the remote repository](#push-your-branch), so don't worry
 about making changes that could mess up other developers' work.
