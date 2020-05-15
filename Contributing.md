@@ -696,7 +696,7 @@ On `develop`, TravisCI will:
 2. Lint the code for [style](#code-style)
    * This is for information only and **will not** cause the build to
      fail
-3. Run all tests on python 3.7
+3. Run unit tests on all supported python versions (3.5, 3.6, 3.7, 3.8)
 4. Push the changes to `beta`
    * This is not run for pull requests
 
@@ -704,9 +704,8 @@ On `beta` and `master`, TravisCI will:
 
 1. Lint the code for both critical errors and [style](#code-style)
    * Failing this **will** cause the build to fail
-2. Run all tests on python 3.7
-3. Run all tests on python 3.5
-4. Run all tests on python 2.7
+2. Run unit tests on all supported python versions (3.5, 3.6, 3.7, 3.8)
+3. Run system tests on the minimum supported python version (3.5)
 
 [Pull requests](#submit-a-pull-request) will run the CI routine for
 the branch being merged into.
